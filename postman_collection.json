@@ -1,0 +1,129 @@
+{
+  "info": {
+    "name": "Parking Fee System API - BNCC Week 3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "tokenUser2",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Register User 1",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user1@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "2. Auth - Login User 1",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user1@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "3. Auth - Register User 2 (For 403 Test)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user2@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/register"
+      }
+    },
+    {
+      "name": "4. Auth - Login User 2 (For 403 Test)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"user2@example.com\",\n  \"password\": \"password123\"\n}"
+        },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "5. Get Vehicle Types (Public)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/vehicle-types"
+      }
+    },
+    {
+      "name": "6. Create Parking Log + Image (User 1)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            { "key": "plate", "value": "B 1234 XYZ", "type": "text" },
+            { "key": "vehicleType", "value": "car", "type": "text" },
+            { "key": "hours", "value": "4", "type": "text" },
+            { "key": "image", "type": "file", "src": "" }
+          ]
+        },
+        "url": "{{baseUrl}}/api/logs"
+      }
+    },
+    {
+      "name": "7. Create Parking Log - No Token (Expect 401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"plate\": \"B 9999 NO\",\n  \"vehicleType\": \"motorcycle\",\n  \"hours\": 2\n}"
+        },
+        "url": "{{baseUrl}}/api/logs"
+      }
+    },
+    {
+      "name": "8. Update Parking Log - Wrong Owner (Expect 403)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{tokenUser2}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"hours\": 10\n}"
+        },
+        "url": "{{baseUrl}}/api/logs/1"
+      }
+    },
+    {
+      "name": "9. Delete Parking Log (User 1)",
+      "request": {
+        "method": "DELETE",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/api/logs/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url = env("DATABASE_URL")
+}
+
+model User {
+  id Int @id @default(autoincrement())
+  email String @unique
+  password String
+  createdAt DateTime @default(now())
+  logs ParkingLog[]
+}
+
+model VehicleType {
+  id Int @id @default(autoincrement())
+  name String @unique
+  baseRate Int
+  overtimeRate Int
+  logs ParkingLog[]
+}
+
+model ParkingLog {
+  id Int @id @default(autoincrement())
+  plate String
+  hours Int
+  fee Int
+  imageUrl String?
+  createdAt DateTime @default(now())
+
+  vehicleTypeId Int
+  vehicleType VehicleType @relation(fields: [vehicleTypeId], references: [id], onDelete: Cascade)
+
+  userId Int
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
